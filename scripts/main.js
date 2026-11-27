@@ -1,2 +1,1 @@
-const canvas = document.getElementById('game');
-const context = canvas.getContext('2d');
+const context = document.getElementById('game').getContext('2d');
