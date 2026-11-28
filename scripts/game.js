@@ -27,6 +27,8 @@ export class Game {
 	update() {}
 
 	draw() {
+		this.context.fillStyle = "#2e222f";
+		this.context.fillRect(0, 0, this.context.canvas.width, this.context.canvas.height);
 		for (let drawable of this.drawables) {
 			drawable.draw();
 		}
