@@ -13,7 +13,7 @@ function main(currentTime) {
 
 	const deltaTime = currentTime - previousTime;
 	if (deltaTime >= FRAME_INTERVAL) {
-		game.update(currentTime);
+		game.update();
 		// Synchronize next frame
 		previousTime = currentTime - (deltaTime % FRAME_INTERVAL);
 	}

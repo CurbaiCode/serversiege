@@ -6,7 +6,7 @@ export class Game {
 		this.drawables = [];
 	}
 
-	update(deltaTime) {}
+	update() {}
 
 	draw() {
 		for (let drawable of this.drawables) {
