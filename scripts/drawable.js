@@ -10,17 +10,23 @@ export class Drawable {
 		this.x = x || 0;
 		this.y = y || 0;
 		this.frame = frame || 0;
-		this.frames = game.graphics[graphic][2];
 		this.cache = null;
 	}
 
 	updateGraphic() {
-		const data = this.game.graphics[this.graphic];
+		let data = this.game.graphics[this.graphic];
+		let frame = this.frame;
+		if (data == null) {
+			this.game.loadAsset('sprite', this.graphic, () => { this.updateGraphic(); });
+			data = this.game.graphics['test'];
+			frame = 0;
+		}
 		const image = new ImageData(16 * (data[0] + 1), 16 * (data[1] + 1));
 		let pixels = new Uint32Array(image.data.buffer);
+		const frames = data[2];
 		for (let iy = 0; iy < image.height; iy++) {
 			for (let ix = 0; ix < image.width; ix++) {
-				pixels[XYIndex(ix, iy, image.width)] = this.game.palettes[this.palette][data[XYIndex(ix + (((this.frame > this.frames) ? this.frames : this.frame) * image.width), iy, (this.frames + 1) * image.width) + 3]];
+				pixels[XYIndex(ix, iy, image.width)] = this.game.palettes[this.palette][data[XYIndex(ix + (((frame > frames) ? frames : frame) * image.width), iy, (frames + 1) * image.width) + 3]];
 			}
 		}
 		this.cache = new OffscreenCanvas(image.width, image.height).getContext('2d');
@@ -30,7 +36,10 @@ export class Drawable {
 	draw(x, y) {
 		const trueX = Math.floor((x != null) ? x : this.x);
 		const trueY = Math.floor((y != null) ? y : this.y);
-		const data = this.game.graphics[this.graphic];
+		let data = this.game.graphics[this.graphic];
+		if (data == null) {
+			data = this.game.graphics['test'];
+		}
 		// Return if out of bounds
 		if (trueX > this.game.context.canvas.width) return;
 		if (trueX < (-16 * (data[0] + 1))) return;
