@@ -6,14 +6,27 @@
 }
 body {
 	background-color: #000;
+	display: flex;
+	justify-content: center;
+	align-items: center;
 	width: 100vw;
 	height: 100vh;
 	overflow: hidden;
 }
 canvas {
-	object-fit: contain;
 	touch-action: none;
 	image-rendering: pixelated;
-	height: 100%;
 	width: 100%;
+}
+@media (min-aspect-ratio: 11 / 7) {
+	canvas:not(.portrait) {
+		width: auto;
+		height: 100%;
+	}
+}
+@media (min-aspect-ratio: 7 / 11) {
+	canvas.portrait {
+		width: auto;
+		height: 100%;
+	}
 }

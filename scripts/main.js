@@ -1,6 +1,20 @@
 import { Game } from '/scripts/game.js';
 
 const context = document.getElementById('game').getContext('2d');
+function orient() {
+	if (window.screen.orientation.type.startsWith('portrait')) {
+		context.canvas.classList.add('portrait');
+		context.canvas.width = 224;
+		context.canvas.height = 352;
+	} else {
+		context.canvas.classList.remove('portrait');
+		context.canvas.width = 352;
+		context.canvas.height = 224;
+	}
+}
+
+orient();
+screen.orientation.addEventListener('change', orient);
 
 let game = new Game(context);
 
