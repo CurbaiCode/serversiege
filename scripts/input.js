@@ -16,6 +16,9 @@ export class Input {
       this.pointer.x = (e.clientX - rect.left) * canvas.width / rect.width;
       this.pointer.y = (e.clientY - rect.top) * canvas.height / rect.height;
     });
+    canvas.addEventListener('pointerleave', () => {
+    	this.pointer.down = false;
+    });
 	}
 
 	onDown = null; // callback: (x, y) => void
