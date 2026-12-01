@@ -1,9 +1,9 @@
 import { Drawable } from '/scripts/drawable.js';
 
 export class Tilemap extends Drawable {
-	constructor(game, map, graphic, x, y) {
+	constructor(game, graphic, x, y) {
 		super(game, graphic, 0, x, y);
-		this.map = game.maps[map];
+		this.map = game.maps[game.level];
 		this.tiles = [];
 
 		for (let y = 0; y < this.map.length; y++) {
