@@ -45,7 +45,7 @@ export class Game {
 			3,3,3,3,1,1,1,7,7,7,5,5,5,0,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1,0,0]
 		};
 		this.drawables = [];
-		this.levels = [
+		this.maps = [
 			[ [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
 				[ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
 				[ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
@@ -69,7 +69,7 @@ export class Game {
 				[ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
 				[ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] ]
 		];
-		this.level = new Tilemap(this, 0, 'test');
+		this.tilemap = new Tilemap(this, 0, 'test');
 		this.input = new Input(this.context.canvas);
 		this.move = { 'x': null, 'y': null, 'px': null, 'py': null};
 	}
@@ -101,13 +101,13 @@ export class Game {
 	update() {
 		if (this.input.pointer.down) {
 			if (this.move.x == null) {
-				this.move.x = this.level.x;
-				this.move.y = this.level.y;
+				this.move.x = this.tilemap.x;
+				this.move.y = this.tilemap.y;
 				this.move.px = this.input.pointer.x;
 				this.move.py = this.input.pointer.y;
 			}
-			this.level.x = Math.min(0, Math.max(this.move.x + this.input.pointer.x - this.move.px, -this.level.map[0].length * 16 + this.context.canvas.width));
-			this.level.y = Math.min(0, Math.max(this.move.y + this.input.pointer.y - this.move.py, -this.level.map.length * 16 + this.context.canvas.height));
+			this.tilemap.x = Math.min(0, Math.max(this.move.x + this.input.pointer.x - this.move.px, -this.tilemap.map[0].length * 16 + this.context.canvas.width));
+			this.tilemap.y = Math.min(0, Math.max(this.move.y + this.input.pointer.y - this.move.py, -this.tilemap.map.length * 16 + this.context.canvas.height));
 		} else {
 			this.move.x = null;
 			this.move.y = null;

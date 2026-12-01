@@ -3,7 +3,7 @@ import { Drawable } from '/scripts/drawable.js';
 export class Tilemap extends Drawable {
 	constructor(game, map, graphic, x, y) {
 		super(game, graphic, 0, x, y);
-		this.map = game.levels[map];
+		this.map = game.maps[map];
 		this.tiles = [];
 
 		for (let y = 0; y < this.map.length; y++) {
