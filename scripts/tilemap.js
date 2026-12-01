@@ -17,7 +17,7 @@ export class Tilemap extends Drawable {
 
 	draw() {
 		for (let tile of this.tiles) {
-			tile.draw(tile.x * 16 - this.x, tile.y * 16 - this.y);
+			tile.draw(tile.x * 16 + this.x, tile.y * 16 + this.y);
 		}
 	}
 }

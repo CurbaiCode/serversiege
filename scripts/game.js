@@ -1,3 +1,4 @@
+import { Input } from '/scripts/input.js';
 import { Tilemap } from '/scripts/tilemap.js';
 
 export class Game {
@@ -18,7 +19,7 @@ export class Game {
 			'blue': [0xFF533332, 0xFF774a48, 0xFFb4654d, 0xFFe69b4d, 0xFFffd38f],
 			'purple': [0xFF3f2945, 0xFF753e6b, 0xFFa95e90, 0xFFf384a8, 0xFFedadea],
 			'magenta': [0xFF543c75, 0xFF6f4ba2, 0xFF7f65cf, 0xFF9980ed],
-			'pink': [0xFF5d1c83, 0xFF5424c3, 0xFF784ff0, 0xFF8181f6, 0xFF90a7fc, 0xFFb0cbf ]
+			'pink': [0xFF5d1c83, 0xFF5424c3, 0xFF784ff0, 0xFF8181f6, 0xFF90a7fc, 0xFFb0cbf]
 		};
 		this.palettes = [
 			[this.colors['alpha'], this.colors['green'][1], this.colors['white'], this.colors['green'][2], this.colors['pink'][3], this.colors['brown'][0], this.colors['pink'][4], this.colors['blue'][1]],
@@ -69,6 +70,8 @@ export class Game {
 				[ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] ]
 		];
 		this.level = new Tilemap(this, 0, 'test');
+		this.input = new Input(this.context.canvas);
+		this.move = { 'x': null, 'y': null, 'px': null, 'py': null};
 	}
 
 	loadAsset(type, asset, callback) {
@@ -95,7 +98,23 @@ export class Game {
 		});
 	}
 
-	update() {}
+	update() {
+		if (this.input.pointer.down) {
+			if (this.move.x == null) {
+				this.move.x = this.level.x;
+				this.move.y = this.level.y;
+				this.move.px = this.input.pointer.x;
+				this.move.py = this.input.pointer.y;
+			}
+			this.level.x = Math.min(0, Math.max(this.move.x + this.input.pointer.x - this.move.px, -this.level.map[0].length * 16 + this.context.canvas.width));
+			this.level.y = Math.min(0, Math.max(this.move.y + this.input.pointer.y - this.move.py, -this.level.map.length * 16 + this.context.canvas.height));
+		} else {
+			this.move.x = null;
+			this.move.y = null;
+			this.move.px = null;
+			this.move.py = null;
+		}
+	}
 
 	draw() {
 		this.context.fillStyle = "#2e222f";
