@@ -45,31 +45,8 @@ export class Game {
 			3,3,3,3,1,1,1,7,7,7,5,5,5,0,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1,0,0]
 		};
 		this.drawables = [];
-		this.level = 0;
-		this.maps = [
-			[ [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-				[ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-				[ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-				[ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-				[ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-				[ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-				[ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-				[ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-				[ 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-				[ 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-				[ 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-				[ 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-				[ 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 1],
-				[ 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1],
-				[ 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 4, 0, 0, 0, 0, 0, 0, 0, 1],
-				[ 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 1],
-				[ 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 5, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 1],
-				[ 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 1, 2, 4, 4, 4, 5, 0, 0, 0, 0, 0, 0, 1],
-				[ 1, 3, 6, 0, 0, 3, 0,13,13, 0,13, 0, 0, 3,13, 0, 3, 1, 1, 1, 1, 1, 1, 2, 4, 0,13, 0, 0, 0, 7, 1],
-				[ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 2, 1, 1],
-				[ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-				[ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] ]
-		];
+		this.level = '';
+		this.maps = {};
 		this.tilemap = new Tilemap(this, 'test');
 		this.input = new Input(this.context.canvas);
 		this.move = { 'x': null, 'y': null, 'px': null, 'py': null};
@@ -77,9 +54,24 @@ export class Game {
 
 	loadAsset(type, asset, callback) {
 		let path = '/assets/';
+		let assign = () => {};
 		switch (type) {
 			case 'sprite':
 				path += 'sprites/' + asset + '.csg';
+				assign = (name, graphic) => {
+					this.graphics[name] = graphic;
+				};
+				break;
+			case 'map':
+				path += 'maps/' + asset + '.ctm';
+				assign = (name, data) => {
+					let map = [];
+					for (let i = 0; i < data.length; i += 2) {
+						if (data[i + 1] == null) break;
+						map.push(data[i] * 10 + data[i + 1]);
+					}
+					this.maps[name] = map;
+				};
 				break;
 			default:
 				return;
@@ -90,11 +82,11 @@ export class Game {
       for (let bytes of raw) {
           binary += bytes.toString(2).padStart(8, '0');
       }
-			var graphic = binary.match(/.{1,3}/g);
-      for (let octal in graphic) {
-          graphic[octal] = parseInt(graphic[octal], 2);
+			var content = binary.match(/.{1,3}/g);
+      for (let octal in content) {
+          content[octal] = parseInt(content[octal], 2);
       }
-			this.graphics[asset] = graphic;
+      assign(asset, content);
 			callback();
 		});
 	}
@@ -107,8 +99,8 @@ export class Game {
 				this.move.px = this.input.pointer.x;
 				this.move.py = this.input.pointer.y;
 			}
-			this.tilemap.x = Math.min(0, Math.max(this.move.x + this.input.pointer.x - this.move.px, -this.tilemap.map[0].length * 16 + this.context.canvas.width));
-			this.tilemap.y = Math.min(0, Math.max(this.move.y + this.input.pointer.y - this.move.py, -this.tilemap.map.length * 16 + this.context.canvas.height));
+			this.tilemap.x = Math.min(0, Math.max(this.move.x + this.input.pointer.x - this.move.px, -this.tilemap.map[0] * 16 + this.context.canvas.width));
+			this.tilemap.y = Math.min(0, Math.max(this.move.y + this.input.pointer.y - this.move.py, -this.tilemap.map[1] * 16 + this.context.canvas.height));
 		} else {
 			this.move.x = null;
 			this.move.y = null;

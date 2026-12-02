@@ -1,14 +1,25 @@
-import { Drawable } from '/scripts/drawable.js';
+import { Drawable, XYIndex } from '/scripts/drawable.js';
 
 export class Tilemap extends Drawable {
 	constructor(game, graphic, x, y) {
 		super(game, graphic, 0, x, y);
-		this.map = game.maps[game.level];
+		this.map = null;
 		this.tiles = [];
 
-		for (let y = 0; y < this.map.length; y++) {
-			for (let x = 0; x < this.map[y].length; x++) {
-				if (this.map[y][x] != 0) this.tiles.push(new Drawable(this.game, this.graphic, Math.floor(this.map[y][x] / 10), x, y, (this.map[y][x] % 10) - 1));
+		this.updateMap();
+	}
+
+	updateMap() {
+		this.map = this.game.maps[this.game.level];
+		let map = this.map;
+		if (map == null) {
+			this.game.loadAsset('map', this.game.level, () => { this.updateMap(); });
+			map = [];
+		}
+		for (let y = 0; y < map[1]; y++) {
+			for (let x = 0; x < map[0]; x++) {
+				let tile = map[XYIndex(x, y, map[0]) + 2];
+				if (tile != 0) this.tiles.push(new Drawable(this.game, this.graphic, Math.floor(tile / 10), x, y, (tile % 10) - 1));
 			}
 		}
 

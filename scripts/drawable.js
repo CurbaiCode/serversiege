@@ -1,4 +1,4 @@
-function XYIndex(x, y, width) {
+export function XYIndex(x, y, width) {
 	return y * width + x;
 }
 
@@ -26,7 +26,8 @@ export class Drawable {
 		const frames = data[2];
 		for (let iy = 0; iy < image.height; iy++) {
 			for (let ix = 0; ix < image.width; ix++) {
-				pixels[XYIndex(ix, iy, image.width)] = this.game.palettes[this.palette][data[XYIndex(ix + (((frame > frames) ? frames : frame) * image.width), iy, (frames + 1) * image.width) + 3]];
+				frame = (frame > frames) ? frames : frame;
+				pixels[XYIndex(ix, iy, image.width)] = this.game.palettes[this.palette][data[XYIndex(ix + (frame * image.width), iy, (frames + 1) * image.width) + 3]];
 			}
 		}
 		this.cache = new OffscreenCanvas(image.width, image.height).getContext('2d');
