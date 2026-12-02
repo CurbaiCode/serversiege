@@ -22,8 +22,8 @@ export class Game {
 			'pink': [0xFF5d1c83, 0xFF5424c3, 0xFF784ff0, 0xFF8181f6, 0xFF90a7fc, 0xFFb0cbf]
 		};
 		this.palettes = [
-			[this.colors['alpha'], this.colors['green'][1], this.colors['white'], this.colors['green'][2], this.colors['pink'][3], this.colors['brown'][0], this.colors['pink'][4], this.colors['blue'][1]],
-			[this.colors['alpha'], this.colors['red'][1], this.colors['white'], this.colors['red'][2], this.colors['pink'][3], this.colors['brown'][0], this.colors['pink'][4], this.colors['blue'][1]]
+			[this.colors.alpha, this.colors.green[1], this.colors.white, this.colors.green[2], this.colors.pink[3], this.colors.brown[0], this.colors.pink[4], this.colors.blue[1]],
+			[this.colors.alpha, this.colors.red[1], this.colors.white, this.colors.red[2], this.colors.pink[3], this.colors.brown[0], this.colors.pink[4], this.colors.blue[1]]
 		];
 		this.graphics = {
 			'test': [0,0,1,

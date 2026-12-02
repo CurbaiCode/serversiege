@@ -18,7 +18,7 @@ export class Drawable {
 		let frame = this.frame;
 		if (data == null) {
 			this.game.loadAsset('sprite', this.graphic, () => { this.updateGraphic(); });
-			data = this.game.graphics['test'];
+			data = this.game.graphics.test;
 			frame = 0;
 		}
 		const image = new ImageData(16 * (data[0] + 1), 16 * (data[1] + 1));
@@ -39,7 +39,7 @@ export class Drawable {
 		const trueY = Math.floor((y != null) ? y : this.y);
 		let data = this.game.graphics[this.graphic];
 		if (data == null) {
-			data = this.game.graphics['test'];
+			data = this.game.graphics.test;
 		}
 		// Return if out of bounds
 		if (trueX > this.game.context.canvas.width) return;
