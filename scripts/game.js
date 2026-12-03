@@ -49,7 +49,7 @@ export class Game {
 		this.maps = {};
 		this.tilemap = new Tilemap(this, 'test');
 		this.input = new Input(this.context.canvas);
-		this.move = { 'x': null, 'y': null, 'px': null, 'py': null};
+		this.move = { 'x': null, 'y': null, 'px': null, 'py': null };
 	}
 
 	loadAsset(type, asset, callback) {
@@ -106,6 +106,9 @@ export class Game {
 			this.move.y = null;
 			this.move.px = null;
 			this.move.py = null;
+		}
+		for (let enemy of this.tilemap.malware) {
+			enemy.update();
 		}
 	}
 
