@@ -9,6 +9,7 @@ export class Drawable {
 		this.palette = palette;
 		this.x = x || 0;
 		this.y = y || 0;
+		this.direction = 1;
 		this.frame = frame || 0;
 		this.cache = null;
 	}
@@ -47,6 +48,13 @@ export class Drawable {
 		if (trueY > this.game.context.canvas.height) return;
 		if (trueY < (-16 * (data[1] + 1))) return;
 		if (this.cache == null) this.updateGraphic();
-		this.game.context.drawImage(this.cache.canvas, trueX, trueY);
+		const width = (this.direction == -1) ? trueX + this.cache.canvas.width : trueX ;
+		if (this.direction == -1) {
+    	this.game.context.setTransform(-1, 0, 0, 1, trueX + this.cache.canvas.width, trueY);
+    	this.game.context.drawImage(this.cache.canvas, 0, 0);
+    	this.game.context.setTransform(1, 0, 0, 1, 0, 0);
+		} else {
+    	this.game.context.drawImage(this.cache.canvas, trueX, trueY);
+		}
 	}
 }
